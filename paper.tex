@@ -1,0 +1,384 @@
+% The face numbers of the state polytope of a chain code. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The face numbers of the state polytope of a chain code}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\init}{\operatorname{in}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The state polytope of a chain code]{The face numbers of the state polytope of a chain code}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{52B20, 13P10, 52B05, 92B20}
+\keywords{state polytope, toric ideal, Gr\"obner fan, combinatorial neural code, cyclohedron, Delannoy path}
+
+\begin{document}
+
+\begin{abstract}
+A chain of $l+1$ circles, in which only consecutive circles cross, gives a combinatorial neural code and a toric ideal.
+R.~Davis conjectured that the face numbers of the state polytope of this ideal count Delannoy paths by the number of their
+diagonal steps. These are the face numbers of the $l$-dimensional cyclohedron, which has $l(l+1)$ facets. We show that the
+conjecture is true for $l\le3$ and false for every $l\ge4$, that is, for five or more circles: the state polytope has at
+least $l(l+1)+\lfloor(l-2)^2/4\rfloor$ facets. The proof is short. There are $l(l+1)$ facets whose normal vectors are the
+roots of type $A_l$, and fibers that belong to an odd number of circles give more facets. For $l\le6$ we compute all face
+numbers. For $l=4$ they are $(90,182,117,25,1)$, while the conjecture says $(70,140,90,20,1)$. We do not know all normal
+vectors for general $l$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The code and its ideal}
+
+Let $l\ge1$. Draw circles $1,2,\dots,l+1$ in the plane such that two of them cross if and only if their numbers differ by
+$1$, no point lies inside three of them, and none lies inside another one. Then draw a large circle around all of them, see
+Figure~\ref{fig:circles}. A region inside the large circle is described by the set of the other circles that contain it.
+These sets are
+\[
+  \varnothing,\qquad\{i\}\ \ (1\le i\le l+1),\qquad\{i,i+1\}\ \ (1\le i\le l).
+\]
+Written as vectors of zeros and ones, such sets are called codewords, and all codewords of a picture form a
+\emph{combinatorial neural code}. The name comes from neurons that are active while an animal is in a certain area, one
+circle for each neuron. The code of our picture is the code $P(l,0,\dots,0)$ of Davis \cite[Section~5]{Davis}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05]
+  \draw (4.5,0) ellipse (4.7 and 1.75);
+  \foreach \i in {1,...,5} \draw (1.5*\i,0) circle (1);
+  \foreach \i in {1,...,5} \node at (1.5*\i,0) {$t_\i$};
+  \foreach \i in {1,...,4} \node at (1.5*\i+0.75,0) {\small$s_\i$};
+  \node at (5.25,1.25) {$t_0$};
+\end{tikzpicture}
+\caption{The chain of five circles ($l=4$) inside a large circle. The region with the label $t_i$, $i\ge1$, lies in circle
+$i$ only, the region with the label $s_i$ in the circles $i$ and $i+1$, and $t_0$ belongs to the region outside the chain.}
+\label{fig:circles}
+\end{figure}
+
+We take a variable for each of these $2l+2$ regions, as in the figure, and consider the homomorphism of polynomial rings
+over a field that is given by
+\[
+  t_0\mapsto x_0,\qquad t_i\mapsto x_0x_i,\qquad s_i\mapsto x_0x_ix_{i+1}.
+\]
+Its kernel $I_l$ is the toric ideal of the code. (The region outside the large circle is left out in the definition of the
+ideal, see \cite[Section~3]{Davis}. The factor $x_0$ belongs to the large circle and makes the ideal homogeneous.) The
+ideal is spanned by the differences of any two monomials with the same image. We call the image of a monomial its
+\emph{degree} and the set of all monomials of the same degree a \emph{fiber}. For example, $t_kt_{k+1}$ and $s_kt_0$ have
+the degree $x_0^2x_kx_{k+1}$, so $t_kt_{k+1}-s_kt_0$ is in $I_l$.
+
+\subsection{State polytopes}
+
+For $w\in\RR^{2l+2}$ the \emph{initial form} $\init_w(f)$ of a polynomial $f$ is the sum of its terms of the largest weight,
+where $w$ gives the weights of the variables. The initial forms of all $f\in I_l$ generate the initial ideal
+$\init_w(I_l)$. A \emph{state polytope} of $I_l$ is a polytope $S\subset\RR^{2l+2}$ such that two vectors $w$ and $w'$ take
+their minimum over $S$ on the same face if and only if $\init_w(I_l)=\init_{w'}(I_l)$. (Often the maximum is used. This
+replaces $S$ by $-S$ and does not change what follows.) Such polytopes exist \cite[Theorem~2.5]{Sturmfels}, and the vertices
+of $S$ belong to the different initial ideals of $I_l$ with respect to term orders. By definition all state polytopes of
+$I_l$ have the same normal fan, the Gr\"obner fan of $I_l$. So they have the same number $f_k$ of faces of dimension $k$, for
+every $k$.
+
+\begin{example}\label{ex:three}
+Let $l=2$. The ideal $I_2$ contains the binomials $t_1t_2-s_1t_0$, $t_2t_3-s_2t_0$ and $s_1t_3-t_1s_2$, and these three form a
+Gr\"obner basis for every term order. There are six initial ideals, and the state polytope is a hexagon, see
+Figure~\ref{fig:hexagon}. Its face numbers are $(f_0,f_1,f_2)=(6,6,1)$.
+\end{example}
+
+Davis found universal Gr\"obner bases and state polytopes for two other families of codes. The state polytopes are
+permutohedra in one case and stellohedra in the other one \cite[Section~4]{Davis}. For the code of a chain Davis made a
+conjecture, based on data computed with Macaulay2. It is the last statement of the preprint.
+
+\begin{conjecture}[Davis {\cite[Conjecture 5.2]{Davis}}]\label{conj:davis}
+Let $\ell=(l,0,\dots,0)\in\NN^n$ for some $l$. The state polytope of $P(\ell)$ has face numbers
+\[
+  f_k=\binom{n-1}k\binom{2(n-1)}{n-1}.
+\]
+Combinatorially, $f_k$ is the number of Delannoy paths from $(0,0)$ to $(n-1,n-1)$ with $k$ diagonal steps.
+\end{conjecture}
+
+A Delannoy path has steps $(1,0)$, $(0,1)$ and $(1,1)$. A path from $(0,0)$ to $(N,N)$ with $k$ diagonal steps has $N-k$ steps
+of each of the two other kinds, so there are
+\begin{equation}\label{eq:delannoy}
+  \frac{(2N-k)!}{k!\,(N-k)!\,(N-k)!}=\binom Nk\binom{2N-k}N
+\end{equation}
+of them. With $N=n-1$ this is not the formula in the conjecture, except for $k=0$. For $n\ge2$ the printed formula cannot be
+meant, whatever $n$ stands for: it gives $\binom{2(n-1)}{n-1}>1$ for the largest index $k=n-1$, while a polytope has only
+one face of its own dimension. So we read the conjecture as its last sentence. The numbers \eqref{eq:delannoy} are positive
+exactly for $0\le k\le N$, and for $k=N$ the number is $1$. Hence $n-1$ has to be the dimension of the state polytope. We
+shall see that this dimension is $l$. So $n=l+1$ is the number of circles in the chain, and the conjecture says
+\begin{equation}\label{eq:conj}
+  f_k=\binom lk\binom{2l-k}l\qquad(0\le k\le l).
+\end{equation}
+(The zeros in $\ell$ play no role. If one reads them as single circles that cross no other circle, each of them adds one
+codeword and one coordinate, but no relation.) These are the face numbers of the $l$-dimensional cyclohedron, which is
+also called the associahedron of type $B$, see \cite{EHR}. In particular, \eqref{eq:conj} contains
+\begin{equation}\label{eq:facets}
+  f_{l-1}=l(l+1)
+\end{equation}
+for the number of facets.
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Let $l\ge1$. The state polytopes of $I_l$ have dimension $l$ and at least
+\[
+  l(l+1)+\Bigl\lfloor\frac{(l-2)^2}4\Bigr\rfloor
+\]
+facets. For $l\ge4$ this is more than $l(l+1)$. So Conjecture~\ref{conj:davis} is false for every $l\ge4$. For $l=1,2,3$ it is
+true in the form \eqref{eq:conj}.
+\end{theorem}
+
+The smallest counterexample is the chain of five circles in Figure~\ref{fig:circles}. Section~\ref{sec:proof} contains the
+proof of the bound. It needs only fibers with two monomials of degree two and one more family of fibers, for $l=4$ a single
+one with three monomials. The cases $l\le3$ are finite computations. The face numbers for $l\le6$ are in
+Table~\ref{tab:faces} in Section~\ref{sec:table}. In Section~\ref{sec:question} we ask which vectors are normal to the facets.
+
+\section{The polytope in the coordinates of the pairs}\label{sec:polytope}
+
+For a degree $b$ let $F_b\subset\RR^{2l+2}$ be the finite set of the exponent vectors of the monomials of degree $b$, and let
+$P_b=\conv F_b$. A degree is called a \emph{Gr\"obner degree} if some reduced Gr\"obner basis of $I_l$ contains a binomial of
+this degree. The Minkowski sum of the polytopes $P_b$ for all Gr\"obner degrees is a state polytope of $I_l$
+\cite[Theorem~7.15]{Sturmfels}. We may add other fibers:
+
+\begin{lemma}\label{lem:add}
+Let $B$ be a finite set of degrees that contains all Gr\"obner degrees. Then $\sum_{b\in B}P_b$ is a state polytope of $I_l$.
+\end{lemma}
+
+\begin{proof}
+Two vectors $w,w'$ take their minimum over a Minkowski sum on the same face if and only if this is true for every summand. So
+it is enough to show that for every degree $b$ the ideal $\init_w(I_l)$ determines the face of $P_b$ on which $w$ is minimal.
+The elements of $I_l$ of degree $b$ are the combinations of the monomials of degree $b$ whose coefficients have the sum $0$. Let
+$m$ be the least weight of a monomial of degree $b$. A monomial with a weight larger than $m$ is the initial form of its
+difference with a monomial of weight $m$, so it lies in $\init_w(I_l)$. If $f\in I_l$ has degree $b$ and $\init_w(f)$ has the
+weight $m$, then all terms of $f$ have the weight $m$, and $\init_w(f)=f$ has coefficients with the sum $0$. The elements of
+$\init_w(I_l)$ of degree $b$ and weight $m$ are sums of such initial forms, so none of them is a monomial. Hence the monomials
+of degree $b$ that are not in $\init_w(I_l)$ are exactly those of the smallest weight, and they determine the face.
+\end{proof}
+
+The $l+2$ vectors that belong to $t_0,t_1,\dots,t_{l+1}$, that is, the exponent vectors of $x_0,x_0x_1,\dots,x_0x_{l+1}$, are
+linearly independent. So two different monomials of the same degree cannot agree in the exponents of all $s_1,\dots,s_l$, and a
+vector in the linear span of the differences $F_b-F_b$ is determined by its coordinates at $s_1,\dots,s_l$. Hence the projection
+\[
+  \RR^{2l+2}\to\RR^l,\qquad\text{exponent vector}\ \mapsto\ \text{exponents of }s_1,\dots,s_l,
+\]
+maps every state polytope as in Lemma~\ref{lem:add} to an affinely isomorphic polytope. From now on we write every monomial as
+the vector of its exponents of $s_1,\dots,s_l$, and $F_b$, $P_b$ and $S=\sum_{b\in B}P_b$ are subsets of $\RR^l$. Let
+$d_1,\dots,d_l$ be the unit vectors in $\RR^l$.
+
+For $c\in\RR^l$, $c\ne0$, let $S_c$ be the face of $S$ on which the scalar product with $c$ is smallest. It is the sum of the
+corresponding faces of the $P_b$. So the linear space that is parallel to $S_c$ is spanned by all differences $v-v'$, where $v$ and
+$v'$ are in the same fiber $F_b$ and both minimize the scalar product with $c$ in $F_b$. We call these differences the
+\emph{directions} of $c$. If $S$ has dimension $l$, then $S_c$ is a facet if and only if $c$ has $l-1$ linearly independent
+directions, and then $c$ is determined by the facet up to a positive factor.
+
+\section{Proof of the bound}\label{sec:proof}
+
+We use the following fibers.
+\begin{enumerate}
+\item[(a)] For $1\le k\le l$ the degree $x_0^2x_kx_{k+1}$. Two codewords with the sum $\{k,k+1\}$ are $\{k\},\{k+1\}$ or
+$\{k,k+1\},\varnothing$. So the monomials are $t_kt_{k+1}$ and $s_kt_0$, and the fiber is $\{0,d_k\}$.
+\item[(b)] For $1\le k\le l-1$ the degree $x_0^2x_kx_{k+1}x_{k+2}$. The monomials are $s_kt_{k+2}$ and $t_ks_{k+1}$, and the
+fiber is $\{d_k,d_{k+1}\}$.
+\item[(c)] For $1\le i<j\le l$ with $j-i=2r-1$ odd and $r\ge2$ the degree $x_0^{r+1}x_ix_{i+1}\cdots x_{j+1}$. Here $2r+1$
+circles have to be divided among $r+1$ codewords, each with at most two circles. So there are $r$ pairs and one single circle,
+and on each side of the single circle there is an even number of circles. Hence it is one of the circles
+$i,i+2,\dots,i+2r=j+1$, and the fiber consists of the $r+1$ vectors
+\begin{equation}\label{eq:vq}
+  v_q=\sum_{p=0}^{q-1}d_{i+2p}+\sum_{p=q}^{r-1}d_{i+2p+1}\qquad(0\le q\le r),
+\end{equation}
+where $v_q$ belongs to the single circle $i+2q$.
+\end{enumerate}
+For $l=4$ the only fiber of the last kind has $i=1$, $j=4$, $r=2$. Its monomials are
+\[
+  t_1s_2s_4,\qquad s_1t_3s_4,\qquad s_1s_3t_5,
+\]
+and as vectors they are $d_2+d_4$, $d_1+d_4$ and $d_1+d_3$.
+
+Let $B$ consist of all Gr\"obner degrees and all degrees in (a), (b) and (c). By Lemma~\ref{lem:add} the polytope
+$S=\sum_{b\in B}P_b$ is a state polytope of $I_l$. By (a) it has the segments from $0$ to $d_k$ as summands, so its dimension is
+$l$.
+
+\medskip
+\emph{Intervals.} Let $1\le i\le j\le l$ and $c=\pm(d_i+d_{i+1}+\dots+d_j)$. If $k$ is not in the interval $[i,j]$, then $c$ has
+the value $0$ on both points of the fiber (a), so $d_k$ is a direction of $c$. If $i\le k<j$, then $c$ has the same value on both
+points of the fiber (b), so $d_k-d_{k+1}$ is a direction of $c$. These are
+\[
+  \bigl(l-(j-i+1)\bigr)+(j-i)=l-1
+\]
+linearly independent vectors. So $S_c$ is a facet. There are $l(l+1)/2$ intervals and two signs, and we get $l(l+1)$ facets.
+
+\medskip
+\emph{Two ends.} Let $i,j,r$ be as in (c), and let $c=d_i+d_j$. If $k\ne i,j$, then $d_k$ is a direction of $c$ by (a). Now
+consider the fiber (c). The coordinate of $v_q$ at $d_i$ is $1$ if $q\ge1$ and $0$ if $q=0$. Its coordinate at $d_j=d_{i+2r-1}$ is
+$1$ if $q\le r-1$ and $0$ if $q=r$. So the scalar product of $c$ and $v_q$ is $1$ for $q=0$ and for $q=r$, and it is $2$ for all
+other $q$. Therefore
+\[
+  v_r-v_0=(d_i-d_{i+1})+(d_{i+2}-d_{i+3})+\dots+(d_{j-1}-d_j)
+\]
+is a direction of $c$. It has the coordinate $1$ at $d_i$ and $-1$ at $d_j$. So it is linearly independent of the $l-2$ vectors
+$d_k$ with $k\ne i,j$, and $S_c$ is a facet.
+
+\medskip
+\emph{Counting.} None of the vectors above is a positive multiple of another one, because $d_i+d_j$ with $j-i\ge3$ is not a
+multiple of an interval vector. So all these facets are different. The number of pairs $i<j$ with $j-i\in\{3,5,7,\dots\}$ is
+$(l-3)+(l-5)+\cdots$, where the sum contains all positive numbers of this form. This is $(l-2)^2/4$ if $l$ is even and
+$(l-1)(l-3)/4=((l-2)^2-1)/4$ if $l$ is odd, and in both cases it is $\lfloor(l-2)^2/4\rfloor$. For $l\ge4$ it is at least $1$. This
+proves the bound in Theorem~\ref{thm:main} and, with \eqref{eq:facets}, that Conjecture~\ref{conj:davis} is false for
+$l\ge4$. \qed
+
+\medskip
+For $l=4$ the additional vector is $c=d_1+d_4$. In terms of weights one can take $w(s_1)=w(s_4)=1$ and $w=0$ for all other
+variables. Then the two monomials $t_1s_2s_4$ and $s_1s_3t_5$ have the same weight $1$, and $s_1t_3s_4$ has the weight $2$.
+
+\section{Small cases}\label{sec:table}
+
+The matrix of the exponents of $x_0,\dots,x_{l+1}$ is totally unimodular, because the ones in every row are consecutive in a
+suitable order of the columns \cite[Section~5]{Davis}. So the universal Gr\"obner basis consists of the primitive
+binomials of $I_l$ \cite[Proposition~8.11]{Sturmfels}, and all exponents in them are $0$ or $1$. (A binomial $u-v$ in $I_l$ is
+primitive if there is no other binomial $u'-v'$ in $I_l$ such that $u'$ divides $u$ and $v'$ divides $v$.) For small $l$ it is
+easy to list them. For $l=1$ there is only $t_1t_2-s_1t_0$, and $S$ is a segment. For $l=2$ there are the three binomials of
+Example~\ref{ex:three}, and $S$ is the sum of the segments from $0$ to $d_1$, from $0$ to $d_2$ and from $d_1$ to $d_2$. This is the
+hexagon in Figure~\ref{fig:hexagon}. For $l=3$ there are the five quadratic binomials of the fibers (a) and (b) and the two
+binomials
+\[
+  s_1t_3t_4-t_1t_2s_3,\qquad s_1s_3t_0-t_1s_2t_4
+\]
+of degree $x_0^3x_1x_2x_3x_4$. The fiber of this degree is $\{d_1,d_2,d_3,d_1+d_3\}$. So $S$ is the sum of five segments and a
+tetrahedron. With the programs described below one finds that it has $20$ vertices, $30$ edges and $12$ facets.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.55,>=stealth]
+  \draw[thick] (1,0)--(2,0)--(2,1)--(1,2)--(0,2)--(0,1)--cycle;
+  \foreach \x/\y in {1/0,2/0,2/1,1/2,0/2,0/1} \fill (\x,\y) circle (1.3pt);
+  \draw[->] (1.5,0)--(1.5,0.35) node[left] {\small$d_2$};
+  \draw[->] (2,0.5)--(1.65,0.5);
+  \draw[->] (0,1.5)--(0.35,1.5) node[below] {\small$d_1$};
+  \draw[->] (0.5,2)--(0.5,1.65);
+  \draw[->] (0.5,0.5)--(0.77,0.77) node[right] {\small$d_1+d_2$};
+  \draw[->] (1.5,1.5)--(1.23,1.23);
+  \node[left] at (-0.05,1) {\small$s_1t_0,\ s_2t_0,\ s_1t_3$};
+  \node[below] at (0.9,-0.05) {\small$s_1t_0,\ s_2t_0,\ t_1s_2$};
+  \node[right] at (2.05,1) {\small$t_1t_2,\ t_2t_3,\ t_1s_2$};
+\end{tikzpicture}
+\caption{The state polytope for three circles ($l=2$) with inner normal vectors of its six edges; the three without a
+label are the negatives of the others. At three of the vertices the generators of the initial ideal are given.}
+\label{fig:hexagon}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{clrrrrrrr}
+\toprule
+$l$ & & $f_0$ & $f_1$ & $f_2$ & $f_3$ & $f_4$ & $f_5$ & $f_6$\\
+\midrule
+1 & both & 2 & 1\\
+2 & both & 6 & 6 & 1\\
+3 & both & 20 & 30 & 12 & 1\\
+\midrule
+4 & state polytope & 90 & 182 & 117 & 25 & 1\\
+ & conjecture & 70 & 140 & 90 & 20 & 1\\
+\midrule
+5 & state polytope & 480 & 1226 & 1103 & 408 & 53 & 1\\
+ & conjecture & 252 & 630 & 560 & 210 & 30 & 1\\
+\midrule
+6 & state polytope & 3572 & 11194 & 13204 & 7186 & 1753 & 149 & 1\\
+ & conjecture & 924 & 2772 & 3150 & 1680 & 420 & 42 & 1\\
+\bottomrule
+\end{tabular}
+\caption{The face numbers of the state polytope for a chain of $l+1$ circles and the numbers \eqref{eq:conj}.}
+\label{tab:faces}
+\end{table}
+
+Table~\ref{tab:faces} shows all face numbers for $l\le6$. In particular, the ideal for five circles has $90$ initial ideals
+and not $70$. Two programs in Python accompany this paper as ancillary files. They need no other packages, use whole numbers
+and fractions only, and run for less than a minute each.
+
+The program \file{verify.py} works with monomials. For $l\le5$, and with the argument $6$ also for $l=6$, it finds the primitive
+binomials from the definition, lists all monomials of their degrees, and finds all facets and all faces of the Minkowski sum of
+the fibers. For $l=5$ it gets $9$ quadratic, $11$ cubic and $3$ quartic binomials, as in \cite[Table~1]{Davis}. It also checks
+the facets in Section~\ref{sec:proof} for all $l\le12$. The program \file{second\_check.py} shares no code with it. Since the
+matrix is unimodular, the state polytope has the same normal fan as the secondary polytope of the $2l+2$ codewords
+\cite[Proposition~8.15]{Sturmfels}. The maximal cones of this fan belong to the regular triangulations of the codewords, and the
+program computes the fan from the Gale dual for $l\le6$. Both programs find the same facets and the same face numbers. The normal
+vectors of the facets are in the file \file{face\_numbers.json}. The bound for general $l$ does not depend on these computations.
+
+\section{Which vectors are normal to facets?}\label{sec:question}
+
+For $l\le3$ the only normal vectors are those of the intervals. If we write $d_k=\varepsilon_k-\varepsilon_{k-1}$ with the unit
+vectors $\varepsilon_0,\dots,\varepsilon_l$ of $\RR^{l+1}$, these are the $l(l+1)$ roots $\varepsilon_a-\varepsilon_b$ of type
+$A_l$. This explains why the numbers \eqref{eq:conj} appear for $l\le3$. The state polytope is simple in these
+cases, so its normal fan is a complete simplicial fan whose rays are the roots. Two rays $\varepsilon_a-\varepsilon_b$ and
+$\varepsilon_b-\varepsilon_c$ cannot belong to the same cone. For $a=c$ they are opposite, and for $a\ne c$ their sum is another one
+of the rays and would lie inside the cone that they span. So no number occurs both as an $a$ and as a $b$ in the rays
+$\varepsilon_a-\varepsilon_b$ of one cone. Hence these rays lie on a common face of the convex hull of all roots, and the fan is a
+triangulation of the boundary of this root polytope. All triangulations of the boundary without new vertices have unimodular
+simplices and the same face numbers, and one of them is dual to the cyclohedron \cite{ABHPS,EHR}.
+
+For $l\ge4$ there are other normal vectors. For $l=4$ they are
+\[
+  d_1+d_4,\qquad d_1+d_2+d_4,\qquad d_1+d_3+d_4,\qquad d_1-d_3,\qquad d_4-d_2,
+\]
+and the state polytope is no longer simple. For $l=1,\dots,6$ the state polytope has
+\[
+  2,\ 6,\ 12,\ 25,\ 53,\ 149
+\]
+facets. The bound of Theorem~\ref{thm:main} is $46$ for $l=6$, so most of the normal vectors are not of the two kinds in
+Section~\ref{sec:proof}. For $l=5$ there is also a coordinate $2$, for example in the normal vector $d_1+d_3+2d_4+d_5$.
+
+\begin{question}
+Which vectors are normal to the facets of the state polytope of a chain of $l+1$ circles? How fast does the number of facets
+grow with $l$, and how fast does the number of initial ideals grow?
+\end{question}
+
+Davis asked more generally for a description of the universal Gr\"obner basis, the state polytope and all initial ideals for
+the codes $P(l_1,\dots,l_k)$ of several chains that do not meet \cite[Problem~5.1]{Davis}. This problem remains open as well.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{ABHPS}
+F. Ardila, M. Beck, S. Ho\c{s}ten, J. Pfeifle, and K. Seashore, Root polytopes and growth series of root lattices, \emph{SIAM
+J. Discrete Math.} \textbf{25} (2011), 360-378. \href{https://arxiv.org/abs/0809.5123}{arXiv:0809.5123}.
+
+\bibitem{Davis}
+R. Davis, State polytopes related to two classes of combinatorial neural codes, \emph{Adv. in Appl. Math.} \textbf{142}
+(2023), 102418. The numbers of statements are those of version 2 of the preprint, 27 August 2018,
+\href{https://arxiv.org/abs/1808.06721v2}{arXiv:1808.06721v2}.
+
+\bibitem{EHR}
+R. Ehrenborg, G. Hetyei, and M. Readdy, Simion's type $B$ associahedron is a pulling triangulation of the Legendre polytope,
+\emph{Discrete Comput. Geom.} \textbf{60} (2018), 98-114. \href{https://arxiv.org/abs/1607.06061}{arXiv:1607.06061}.
+
+\bibitem{Sturmfels}
+B. Sturmfels, \emph{Gr\"obner Bases and Convex Polytopes}, University Lecture Series 8, American Mathematical Society,
+Providence, RI, 1996.
+
+\end{thebibliography}
+
+\end{document}

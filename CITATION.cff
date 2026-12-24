@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The face numbers of the state polytope of a chain code"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Davis conjectured in 2018 that the state polytope of the toric ideal of a chain of l+1 circles has the face numbers of
+  the l-dimensional cyclohedron. This repository has a paper that shows that this is true for at most four circles and
+  false for five or more, because there are additional facets, and that has all face numbers for at most seven circles.
+  Two programs check the statements. Not peer reviewed. The programs and the data are under the MIT License. The paper
+  and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - state polytope
+  - toric ideal
+  - Groebner fan
+  - combinatorial neural code
+  - cyclohedron
