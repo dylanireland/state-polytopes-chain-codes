@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10717](https://hexagonmath.org/2612.10717).
 
 Draw a row of circles in which every circle crosses only its neighbors. In 2018 R. Davis attached a polytope to such a
 picture, by way of algebra, and conjectured how many corners, edges and faces of every dimension it has [1]. The paper

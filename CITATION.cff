@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10717"
 license: MIT
 abstract: >-
   Davis conjectured in 2018 that the state polytope of the toric ideal of a chain of l+1 circles has the face numbers of
