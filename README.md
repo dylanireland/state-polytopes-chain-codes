@@ -78,8 +78,8 @@ half a minute.
     python3 second_check.py
 
 This takes less than a minute. It shares no code with the first program and never looks at products of letters. It uses
-that the corners of the polytope belong to triangulations of a point set, and counts these for up to seven circles. Both
-programs run on GitHub after every change. The file face_numbers.json has the face numbers and the normal vectors of all
+that the corners of the polytope belong to triangulations of a point set, and counts these for up to seven circles.
+The file face_numbers.json has the face numbers and the normal vectors of all
 facets for up to seven circles.
 
 The programs only cover small cases. That the conjecture fails for every row of five or more circles rests on the proof, which
