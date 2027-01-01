@@ -85,6 +85,13 @@ facets for up to seven circles.
 The programs only cover small cases. That the conjecture fails for every row of five or more circles rests on the proof, which
 does not use them.
 
+## Earlier work
+
+The state polytopes and the conjecture are due to Davis [1]. The numbers for four circles were known in another form:
+they are the face numbers of the secondary polytope of the order polytope of a small "snake poset". M. von Bell and six
+coauthors counted its corners [4], and M. Bradley, S. Cyrusian, A. Jones, M. Tomba and K. Tung computed all its face
+numbers [5]. The numbers that they give for larger posets do not occur in the table above.
+
 ## What is open
 
 For 2, 3, 4, 5, 6 and 7 circles the polytope has 2, 6, 12, 25, 53 and 149 facets. Which weights describe the facets in
@@ -99,6 +106,11 @@ How the work was made is stated in the Acknowledgments of the paper.
 2. B. Sturmfels, *Gröbner Bases and Convex Polytopes*, University Lecture Series 8, American Mathematical Society, 1996.
 3. R. Ehrenborg, G. Hetyei and M. Readdy, [Simion's type B associahedron is a pulling triangulation of the Legendre
    polytope](https://arxiv.org/abs/1607.06061), *Discrete & Computational Geometry* 60 (2018), 98-114.
+4. M. von Bell, B. Braun, D. Hanely, K. Serhiyenko, J. Vega, A. R. Vindas-Meléndez and M. Yip, [Triangulations, order
+   polytopes, and generalized snake posets](https://arxiv.org/abs/2102.11306), *Combinatorial Theory* 2(3) (2022), 10.
+5. M. Bradley, S. Cyrusian, A. Jones, M. Tomba and K. Tung, [On triangulations of order polytopes for snake
+   posets](https://www-users.cse.umn.edu/~reiner/REU/REU2024notes/Problem_1__Snakes_and_Ladders.pdf), REU report,
+   University of Minnesota, 2024.
 
 The paper has the full list of references.
 

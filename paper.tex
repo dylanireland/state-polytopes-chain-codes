@@ -166,7 +166,9 @@ Let $B$ be a finite set of degrees that contains all Gr\"obner degrees. Then $\s
 \end{lemma}
 
 \begin{proof}
-Two vectors $w,w'$ take their minimum over a Minkowski sum on the same face if and only if this is true for every summand. So
+Two vectors $w,w'$ take their minimum over a Minkowski sum on the same face if and only if this is true for every summand. If this
+is true for all $P_b$ with $b\in B$, then it is true for all Gr\"obner degrees, and $\init_w(I_l)=\init_{w'}(I_l)$ by
+\cite[Theorem~7.15]{Sturmfels}. For the converse
 it is enough to show that for every degree $b$ the ideal $\init_w(I_l)$ determines the face of $P_b$ on which $w$ is minimal.
 The elements of $I_l$ of degree $b$ are the combinations of the monomials of degree $b$ whose coefficients have the sum $0$. Let
 $m$ be the least weight of a monomial of degree $b$. A monomial with a weight larger than $m$ is the initial form of its
@@ -265,7 +267,11 @@ binomials
   s_1t_3t_4-t_1t_2s_3,\qquad s_1s_3t_0-t_1s_2t_4
 \]
 of degree $x_0^3x_1x_2x_3x_4$. The fiber of this degree is $\{d_1,d_2,d_3,d_1+d_3\}$. So $S$ is the sum of five segments and a
-tetrahedron. With the programs described below one finds that it has $20$ vertices, $30$ edges and $12$ facets.
+tetrahedron. With the programs described below one finds that it has $20$ vertices, $30$ edges and $12$ facets. These three numbers were
+known in another form. The state polytope has the same normal fan as the secondary polytope of the codewords, see below. For $l=3$ the
+codewords have, up to two cone points, the same Gale dual as the vertices of the order polytope of the snake poset $S_1$ of \cite{BBHSVVY}. So
+the secondary polytopes have the same face numbers. The $20$ regular triangulations of this order polytope were counted in
+\cite[Section~6]{BBHSVVY}, and the numbers $(20,30,12,1)$ are in \cite[Table~1]{BCJTT}.
 
 \begin{figure}[ht]
 \centering
@@ -365,6 +371,16 @@ full responsibility for the contents.
 \bibitem{ABHPS}
 F. Ardila, M. Beck, S. Ho\c{s}ten, J. Pfeifle, and K. Seashore, Root polytopes and growth series of root lattices, \emph{SIAM
 J. Discrete Math.} \textbf{25} (2011), 360-378. \href{https://arxiv.org/abs/0809.5123}{arXiv:0809.5123}.
+
+\bibitem{BBHSVVY}
+M. von Bell, B. Braun, D. Hanely, K. Serhiyenko, J. Vega, A. R. Vindas-Mel\'endez, and M. Yip, Triangulations, order
+polytopes, and generalized snake posets, \emph{Comb. Theory} \textbf{2} (2022), no. 3, Paper No. 10.
+\href{https://arxiv.org/abs/2102.11306}{arXiv:2102.11306}.
+
+\bibitem{BCJTT}
+M. Bradley, S. Cyrusian, A. Jones, M. Tomba, and K. Tung, On triangulations of order polytopes for snake posets, report, REU in
+Combinatorics, University of Minnesota, 2024.
+\url{https://www-users.cse.umn.edu/~reiner/REU/REU2024notes/Problem_1__Snakes_and_Ladders.pdf}.
 
 \bibitem{Davis}
 R. Davis, State polytopes related to two classes of combinatorial neural codes, \emph{Adv. in Appl. Math.} \textbf{142}
